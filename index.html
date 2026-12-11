@@ -1,318 +1,497 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Walletora - Digital Wallet</title>
+<title>Walletora Digital Wallet</title>
 
 <style>
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
     font-family: Arial, sans-serif;
 }
 
 body {
-    min-height: 100vh;
-    background: linear-gradient(135deg, #d8f3ff, #b8d9ff, #e9dfff);
+    margin: 0;
+    background: #e3f4ff;
+    color: #18344b;
+}
+
+header {
+    background: #8bd3f7;
     padding: 20px;
+    text-align: center;
+    color: #123b58;
 }
 
 .container {
-    max-width: 420px;
+    max-width: 480px;
     margin: auto;
-}
-
-.header {
-    text-align: center;
-    padding: 35px 10px;
-}
-
-.header h1 {
-    color: #0879c9;
-    font-size: 36px;
-}
-
-.header p {
-    color: #555;
-    margin-top: 8px;
+    padding: 18px;
 }
 
 .card {
-    background: white;
-    padding: 25px;
-    border-radius: 20px;
-    box-shadow: 0 5px 20px #00000015;
-    margin-bottom: 20px;
+    background: #c9ecff;
+    padding: 20px;
+    border-radius: 16px;
+    margin: 15px 0;
+    box-shadow: 0 3px 10px #b5d9ec;
 }
 
-h2 {
+h2, h3 {
     text-align: center;
-    color: #0879c9;
-    margin-bottom: 22px;
 }
 
 input {
     width: 100%;
-    padding: 14px;
-    margin-bottom: 15px;
-    border: 1px solid #b9dced;
-    border-radius: 10px;
-    font-size: 15px;
-    outline: none;
+    padding: 13px;
+    margin: 9px 0;
+    border: 1px solid #9bcde5;
+    border-radius: 9px;
+    font-size: 16px;
 }
 
-.main-btn {
+button {
     width: 100%;
-    padding: 14px;
-    background: #168de2;
+    padding: 13px;
+    margin: 7px 0;
+    background: #269bd3;
     color: white;
     border: none;
-    border-radius: 10px;
+    border-radius: 9px;
     font-size: 16px;
-    font-weight: bold;
-    margin-bottom: 12px;
     cursor: pointer;
 }
 
-.switch-text {
+button:hover {
+    background: #1479ad;
+}
+
+.menu button {
+    background: #65bce9;
+    color: #123b58;
+    font-weight: bold;
+}
+
+.balance {
+    background: #8bd3f7;
     text-align: center;
-    color: #666;
-    margin-top: 15px;
-    font-size: 14px;
+    padding: 25px;
+    border-radius: 15px;
 }
 
-.switch-text span {
-    color: #0879c9;
-    font-weight: bold;
-    cursor: pointer;
+.balance h1 {
+    font-size: 32px;
 }
 
 .hidden {
     display: none;
 }
 
-.buttons {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
+.transaction {
+    background: #eaf8ff;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    overflow-wrap: anywhere;
 }
 
-.service-btn {
-    min-height: 90px;
-    border: none;
-    border-radius: 15px;
-    background: #e1f4ff;
-    color: #0879c9;
-    font-size: 15px;
-    font-weight: bold;
-    box-shadow: 0 3px 10px #00000010;
-    cursor: pointer;
+.back {
+    background: #547f99;
 }
 
-.logout {
-    width: 100%;
-    padding: 14px;
-    margin-top: 22px;
-    border: none;
-    border-radius: 10px;
-    background: #168de2;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.footer {
-    text-align: center;
-    color: #777;
+.small {
     font-size: 13px;
-    padding: 20px 5px;
+    text-align: center;
 }
 </style>
 </head>
 
 <body>
 
+<header>
+    <h1>💙 WALLETORA</h1>
+    <p>Digital Wallet Simulation</p>
+</header>
+
 <div class="container">
 
-    <div class="header">
-        <h1>💙 Walletora</h1>
-        <p>Digital Wallet Simulation</p>
+<!-- LOGIN PAGE -->
+
+<div id="loginPage" class="card">
+    <h2>Welcome to Walletora</h2>
+    <h3>Login</h3>
+
+    <input id="username" placeholder="Enter Username">
+    <input id="password" type="password" placeholder="Enter Password">
+
+    <button onclick="login()">Login</button>
+    <button onclick="showRegister()">Create Account / Register</button>
+
+    <p class="small">Demo account: shiva / 1234</p>
+</div>
+
+<!-- REGISTER PAGE -->
+
+<div id="registerPage" class="card hidden">
+    <h2>Create Account</h2>
+
+    <input id="regName" placeholder="Enter Your Name">
+    <input id="regUser" placeholder="Create Username">
+    <input id="regPass" type="password" placeholder="Create Password">
+
+    <button onclick="register()">Register</button>
+    <button class="back" onclick="showLogin()">Back to Login</button>
+</div>
+
+<!-- HOME PAGE -->
+
+<div id="homePage" class="hidden">
+
+    <h2>Welcome to Walletora!</h2>
+
+    <div class="balance">
+        <h3>Available Bank Balance</h3>
+        <h1 id="balance">₹5,000</h1>
+        <p>Virtual Money Account</p>
     </div>
 
-    <!-- LOGIN PAGE -->
+    <div class="card menu">
+        <h3>Wallet Services</h3>
 
-    <div class="card" id="loginPage">
+        <button onclick="openPage('sendPage')">💸 Send Money</button>
+        <button onclick="openPage('receivePage')">💰 Receive Money</button>
+        <button onclick="openPage('rechargePage')">📱 Phone Recharge</button>
+        <button onclick="openTransactions()">📄 Transactions</button>
+        <button onclick="openProfile()">👤 My Profile</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+</div>
 
-        <h2>Login</h2>
+<!-- SEND MONEY -->
 
-        <input type="text" id="loginName"
-        placeholder="Enter Your Name">
+<div id="sendPage" class="card hidden">
+    <h2>Send Money</h2>
 
-        <input type="password" id="loginPassword"
-        placeholder="Enter Password">
+    <p>Available Balance: <b id="sendBalance">₹5,000</b></p>
 
-        <button class="main-btn" onclick="login()">
-            Login
-        </button>
+    <input id="sendName" placeholder="Receiver Name">
+    <input id="sendAccount" placeholder="Receiver Account Number">
+    <input id="sendAmount" type="number" placeholder="Enter Amount">
 
-        <p class="switch-text">
-            Don't have an account?
-            <span onclick="showRegister()">Register</span>
-        </p>
+    <button onclick="sendMoney()">Confirm Send</button>
+    <button class="back" onclick="goHome()">Back</button>
+</div>
 
+<!-- RECEIVE MONEY -->
+
+<div id="receivePage" class="card hidden">
+    <h2>Receive Money</h2>
+
+    <input id="receiveName" placeholder="Sender Name">
+    <input id="receiveAmount" type="number" placeholder="Enter Amount">
+
+    <button onclick="receiveMoney()">Receive Money</button>
+    <button class="back" onclick="goHome()">Back</button>
+</div>
+
+<!-- RECHARGE -->
+
+<div id="rechargePage" class="card hidden">
+    <h2>Phone Recharge</h2>
+
+    <input id="mobile" type="tel" maxlength="10"
+    placeholder="Enter Mobile Number">
+
+    <input id="rechargeAmount" type="number"
+    placeholder="Recharge Amount">
+
+    <button onclick="recharge()">Confirm Recharge</button>
+    <button class="back" onclick="goHome()">Back</button>
+</div>
+
+<!-- TRANSACTIONS -->
+
+<div id="transactionsPage" class="card hidden">
+    <h2>Transaction History</h2>
+
+    <div id="history">
+        No Transactions Yet
     </div>
 
-    <!-- REGISTER PAGE -->
+    <button class="back" onclick="goHome()">Back</button>
+</div>
 
-    <div class="card hidden" id="registerPage">
+<!-- PROFILE -->
 
-        <h2>Create Account</h2>
+<div id="profilePage" class="card hidden">
+    <h2>My Profile</h2>
 
-        <input type="text" id="regName"
-        placeholder="Enter Your Name">
+    <h3>👤 User Information</h3>
 
-        <input type="tel" id="regMobile"
-        placeholder="Enter Mobile Number">
+    <p>Name: <b id="profileName"></b></p>
+    <p>Username: <b id="profileUser"></b></p>
+    <p>Account Type: Virtual Wallet</p>
+    <p>Bank Balance: <b id="profileBalance"></b></p>
 
-        <input type="password" id="regPassword"
-        placeholder="Create Password">
-
-        <button class="main-btn" onclick="register()">
-            Register
-        </button>
-
-        <p class="switch-text">
-            Already have an account?
-            <span onclick="showLogin()">Login</span>
-        </p>
-
-    </div>
-
-    <!-- WALLETORA DASHBOARD -->
-
-    <div class="card hidden" id="dashboard">
-
-        <h2>Welcome to Walletora 💙</h2>
-
-        <div class="buttons">
-
-            <button class="service-btn" type="button">
-                💸<br>Send Money
-            </button>
-
-            <button class="service-btn" type="button">
-                💰<br>Receive Money
-            </button>
-
-            <button class="service-btn" type="button">
-                📷<br>QR Code
-            </button>
-
-            <button class="service-btn" type="button">
-                📱<br>Mobile Recharge
-            </button>
-
-            <button class="service-btn" type="button">
-                💳<br>Check Balance
-            </button>
-
-            <button class="service-btn" type="button">
-                📜<br>Transaction History
-            </button>
-
-            <button class="service-btn" type="button">
-                👤<br>My Profile
-            </button>
-
-            <button class="service-btn" type="button">
-                ⚙️<br>Settings
-            </button>
-
-        </div>
-
-        <button class="logout" onclick="logout()">
-            Logout
-        </button>
-
-    </div>
-
-    <div class="footer">
-        <p>© 2026 Walletora</p>
-        <p>Digital Wallet Simulation Project</p>
-        <p>For Educational Purpose Only</p>
-    </div>
+    <button class="back" onclick="goHome()">Back</button>
+</div>
 
 </div>
 
 <script>
 
-let userName = "";
-let userPassword = "";
+// INITIAL DATA
 
-function showRegister() {
-    document.getElementById("loginPage").classList.add("hidden");
-    document.getElementById("registerPage").classList.remove("hidden");
+let user = JSON.parse(localStorage.getItem("walletUser")) || {
+    name: "Shiva",
+    username: "shiva",
+    password: "1234"
+};
+
+let balance = Number(localStorage.getItem("walletBalance"));
+
+if (localStorage.getItem("walletBalance") === null) {
+    balance = 5000;
+    localStorage.setItem("walletBalance", balance);
+}
+
+let transactions = JSON.parse(
+    localStorage.getItem("walletTransactions") || "[]"
+);
+
+// PAGE MANAGEMENT
+
+function hideAll() {
+    document.querySelectorAll(".container > div")
+    .forEach(page => page.classList.add("hidden"));
 }
 
 function showLogin() {
-    document.getElementById("registerPage").classList.add("hidden");
+    hideAll();
     document.getElementById("loginPage").classList.remove("hidden");
 }
 
+function showRegister() {
+    hideAll();
+    document.getElementById("registerPage").classList.remove("hidden");
+}
+
+function openPage(id) {
+    hideAll();
+    document.getElementById(id).classList.remove("hidden");
+    updateBalance();
+}
+
+function goHome() {
+    hideAll();
+    document.getElementById("homePage").classList.remove("hidden");
+    updateBalance();
+}
+
+// REGISTER
+
 function register() {
-
     let name = document.getElementById("regName").value.trim();
-    let mobile = document.getElementById("regMobile").value.trim();
-    let password = document.getElementById("regPassword").value;
+    let username = document.getElementById("regUser").value.trim();
+    let password = document.getElementById("regPass").value;
 
-    if (name === "" || mobile === "" || password === "") {
+    if (!name || !username || !password) {
         alert("Please fill all details");
         return;
     }
 
-    userName = name;
-    userPassword = password;
+    if (password.length < 4) {
+        alert("Password must have at least 4 characters");
+        return;
+    }
 
+    user = {name, username, password};
+
+    localStorage.setItem("walletUser", JSON.stringify(user));
     alert("Registration Successful!");
-
-    document.getElementById("loginName").value = name;
 
     showLogin();
 }
 
+// LOGIN
+
 function login() {
+    let u = document.getElementById("username").value.trim();
+    let p = document.getElementById("password").value;
 
-    let name = document.getElementById("loginName").value.trim();
-    let password = document.getElementById("loginPassword").value;
+    if (u === user.username && p === user.password) {
+        hideAll();
+        document.getElementById("homePage").classList.remove("hidden");
+        updateBalance();
+        alert("Login Successful!");
+    } else {
+        alert("Invalid Username or Password");
+    }
+}
 
-    if (userName === "" || userPassword === "") {
-        alert("Please Register First");
+// BALANCE
+
+function updateBalance() {
+    document.getElementById("balance").innerText =
+        "₹" + balance.toLocaleString("en-IN");
+
+    document.getElementById("sendBalance").innerText =
+        "₹" + balance.toLocaleString("en-IN");
+}
+
+// SAVE TRANSACTIONS
+
+function saveTransaction(type, details, amount) {
+    transactions.unshift({
+        type: type,
+        details: details,
+        amount: amount,
+        date: new Date().toLocaleString()
+    });
+
+    localStorage.setItem(
+        "walletTransactions",
+        JSON.stringify(transactions)
+    );
+
+    localStorage.setItem("walletBalance", balance);
+}
+
+// SEND MONEY
+
+function sendMoney() {
+    let name = document.getElementById("sendName").value.trim();
+    let account = document.getElementById("sendAccount").value.trim();
+    let amount = Number(document.getElementById("sendAmount").value);
+
+    if (!name || !account || !Number.isFinite(amount) ||
+        amount <= 0 || amount > balance) {
+        alert("Please enter valid details and amount");
         return;
     }
 
-    if (name === userName && password === userPassword) {
+    balance -= amount;
 
-        document.getElementById("loginPage").classList.add("hidden");
+    saveTransaction("Money Sent",
+        "To: " + name + " | Account: " + account, amount);
 
-        document.getElementById("dashboard").classList.remove("hidden");
+    alert("Virtual Money Sent Successfully!");
 
-    } else {
-        alert("Invalid Name or Password");
+    document.getElementById("sendName").value = "";
+    document.getElementById("sendAccount").value = "";
+    document.getElementById("sendAmount").value = "";
+
+    goHome();
+}
+
+// RECEIVE MONEY
+
+function receiveMoney() {
+    let name = document.getElementById("receiveName").value.trim();
+    let amount = Number(document.getElementById("receiveAmount").value);
+
+    if (!name || !Number.isFinite(amount) || amount <= 0) {
+        alert("Please enter valid details");
+        return;
+    }
+
+    balance += amount;
+
+    saveTransaction("Money Received", "From: " + name, amount);
+
+    alert("Virtual Money Received Successfully!");
+
+    document.getElementById("receiveName").value = "";
+    document.getElementById("receiveAmount").value = "";
+
+    goHome();
+}
+
+// PHONE RECHARGE
+
+function recharge() {
+    let mobile = document.getElementById("mobile").value.trim();
+    let amount = Number(document.getElementById("rechargeAmount").value);
+
+    if (!/^[0-9]{10}$/.test(mobile) ||
+        !Number.isFinite(amount) || amount <= 0 ||
+        amount > balance) {
+        alert("Enter valid mobile number and amount");
+        return;
+    }
+
+    balance -= amount;
+
+    saveTransaction("Phone Recharge",
+        "Mobile: " + mobile, amount);
+
+    alert("Virtual Recharge Successful!");
+
+    document.getElementById("mobile").value = "";
+    document.getElementById("rechargeAmount").value = "";
+
+    goHome();
+}
+
+// TRANSACTION HISTORY
+
+function openTransactions() {
+    openPage("transactionsPage");
+
+    let history = document.getElementById("history");
+
+    if (transactions.length === 0) {
+        history.innerHTML = "No Transactions Yet";
+        return;
+    }
+
+    history.innerHTML = "";
+
+    transactions.forEach(t => {
+        let item = document.createElement("div");
+        item.className = "transaction";
+
+        let title = document.createElement("b");
+        title.textContent = t.type;
+
+        let details = document.createElement("p");
+        details.textContent = t.details;
+
+        let amount = document.createElement("p");
+        amount.textContent = "₹" + t.amount.toLocaleString("en-IN");
+
+        let date = document.createElement("small");
+        date.textContent = t.date;
+
+        item.append(title, details, amount, date);
+        history.appendChild(item);
+    });
+}
+
+// PROFILE
+
+function openProfile() {
+    openPage("profilePage");
+
+    document.getElementById("profileName").innerText = user.name;
+    document.getElementById("profileUser").innerText = user.username;
+    document.getElementById("profileBalance").innerText =
+        "₹" + balance.toLocaleString("en-IN");
+}
+
+// LOGOUT
+
+function logout() {
+    if (confirm("Are you sure you want to logout?")) {
+        document.getElementById("username").value = "";
+        document.getElementById("password").value = "";
+        showLogin();
     }
 }
 
-function logout() {
-
-    document.getElementById("dashboard").classList.add("hidden");
-
-    document.getElementById("loginPage").classList.remove("hidden");
-
-    document.getElementById("loginPassword").value = "";
-}
+updateBalance();
 
 </script>
 
