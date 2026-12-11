@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Walletora</title>
+<title>Walletora Digital Wallet</title>
 
 <style>
 * {
@@ -19,49 +19,53 @@ body {
 }
 
 header {
-    background: #91d7f8;
-    padding: 18px;
+    background: #9cddfa;
+    padding: 17px;
     text-align: center;
-    border-radius: 0 0 15px 15px;
+    border-radius: 0 0 8px 8px;
+}
+
+header h1 {
+    margin: 5px;
+    letter-spacing: 2px;
 }
 
 .container {
     max-width: 480px;
     margin: auto;
-    padding: 18px;
+    padding: 15px;
 }
 
 .card {
     background: #c9ecff;
-    padding: 20px;
-    border-radius: 12px;
-    margin: 15px 0;
-    box-shadow: 0 3px 10px #b5d9ec;
+    padding: 18px;
+    border-radius: 8px;
+    margin: 13px 0;
+    box-shadow: 0 2px 7px #b7dbea;
 }
 
 h2, h3 {
     text-align: center;
 }
 
-input {
+input, select {
     width: 100%;
     padding: 13px;
-    margin: 9px 0;
+    margin: 8px 0;
     border: 1px solid #9bcde5;
-    border-radius: 10px;
-    font-size: 16px;
+    border-radius: 6px;
     background: #f7fcff;
+    font-size: 15px;
+    outline: none;
 }
 
 button {
-    width: 100%;
-    padding: 14px;
-    margin: 7px 0;
+    padding: 12px;
     background: #269bd3;
     color: white;
     border: none;
-    border-radius: 10px;
-    font-size: 16px;
+    border-radius: 6px;
+    font-size: 15px;
     cursor: pointer;
 }
 
@@ -69,21 +73,61 @@ button:hover {
     background: #1479ad;
 }
 
+.auth-btn {
+    width: 100%;
+    margin-top: 9px;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
 .menu button {
-    background: #72c5ee;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    padding: 10px;
+    background: #83cef1;
     color: #123b58;
     font-weight: bold;
+    border: 1px solid #6db9df;
+    border-radius: 8px;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menu button:hover {
+    background: #66bce8;
+}
+
+.menu button span {
+    font-size: 27px;
 }
 
 .balance {
     background: #91d7f8;
     text-align: center;
-    padding: 22px;
-    border-radius: 12px;
+    padding: 20px;
+    border-radius: 8px;
 }
 
 .balance h1 {
     font-size: 32px;
+}
+
+.action-btn {
+    width: 100%;
+    margin-top: 10px;
+    border-radius: 6px;
+}
+
+.back {
+    background: #547f99;
 }
 
 .hidden {
@@ -92,19 +136,10 @@ button:hover {
 
 .transaction {
     background: #eaf8ff;
-    padding: 13px;
-    margin: 9px 0;
-    border-radius: 10px;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 6px;
     overflow-wrap: anywhere;
-}
-
-.back {
-    background: #547f99;
-}
-
-.small {
-    font-size: 13px;
-    text-align: center;
 }
 </style>
 </head>
@@ -122,13 +157,13 @@ button:hover {
 
 <div id="loginPage" class="card">
 <h2>Welcome to Walletora</h2>
-<h3>Login</h3>
+<h3>Login Account</h3>
 
 <input id="username" placeholder="Enter Username">
 <input id="password" type="password" placeholder="Enter Password">
 
-<button onclick="login()">Login</button>
-<button onclick="showRegister()">Create Account / Register</button>
+<button class="auth-btn" onclick="login()">LOGIN</button>
+<button class="auth-btn" onclick="showRegister()">CREATE ACCOUNT</button>
 </div>
 
 <!-- REGISTER -->
@@ -140,8 +175,8 @@ button:hover {
 <input id="regUser" placeholder="Create Username">
 <input id="regPass" type="password" placeholder="Create Password">
 
-<button onclick="register()">Register</button>
-<button class="back" onclick="showLogin()">Back to Login</button>
+<button class="auth-btn" onclick="register()">REGISTER</button>
+<button class="auth-btn back" onclick="showLogin()">BACK TO LOGIN</button>
 </div>
 
 <!-- HOME -->
@@ -156,79 +191,116 @@ button:hover {
 <p>Virtual Money Account</p>
 </div>
 
-<div class="card menu">
+<div class="card">
 <h3>Wallet Services</h3>
 
-<button onclick="openPage('sendPage')">💸 Send Money</button>
-<button onclick="openPage('rechargePage')">📱 Phone Recharge</button>
-<button onclick="openTransactions()">📄 Transactions</button>
-<button onclick="openProfile()">👤 My Profile</button>
-<button onclick="logout()">Logout</button>
+<div class="menu">
 
+<button onclick="openPage('sendPage')">
+<span>💸</span>Send Money
+</button>
+
+<button onclick="openPage('selfPage')">
+<span>🔄</span>Self Transfer
+</button>
+
+<button onclick="openPage('rechargePage')">
+<span>📱</span>Phone Recharge
+</button>
+
+<button onclick="openTransactions()">
+<span>📄</span>Transactions
+</button>
+
+<button onclick="openProfile()">
+<span>👤</span>My Profile
+</button>
+
+<button onclick="logout()">
+<span>🚪</span>Logout
+</button>
+
+</div>
 </div>
 </div>
 
 <!-- SEND MONEY -->
 
 <div id="sendPage" class="card hidden">
-<h2>Send Money</h2>
+<h2>💸 Send Money</h2>
 
-<p>Available Balance: <b id="sendBalance">₹5,000</b></p>
+<p>Available Balance: <b id="sendBalance"></b></p>
 
 <input id="sendName" placeholder="Receiver Name">
 <input id="sendAccount" placeholder="Receiver Account Number">
 <input id="sendAmount" type="number" placeholder="Enter Amount">
 
-<button onclick="sendMoney()">Confirm Send</button>
-<button class="back" onclick="goHome()">Back</button>
+<button class="action-btn" onclick="sendMoney()">CONFIRM SEND</button>
+<button class="action-btn back" onclick="goHome()">BACK</button>
+</div>
+
+<!-- SELF TRANSFER -->
+
+<div id="selfPage" class="card hidden">
+<h2>🔄 Self Transfer</h2>
+
+<p>Available Balance: <b id="selfBalance"></b></p>
+
+<input id="selfAccountName" placeholder="Your Other Account Name">
+<input id="selfAccountNumber" placeholder="Your Other Account Number">
+<input id="selfAmount" type="number" placeholder="Enter Transfer Amount">
+
+<button class="action-btn" onclick="selfTransfer()">TRANSFER MONEY</button>
+<button class="action-btn back" onclick="goHome()">BACK</button>
 </div>
 
 <!-- RECHARGE -->
 
 <div id="rechargePage" class="card hidden">
-<h2>Phone Recharge</h2>
+<h2>📱 Phone Recharge</h2>
 
 <input id="mobile" type="tel" maxlength="10" placeholder="Mobile Number">
 <input id="rechargeAmount" type="number" placeholder="Recharge Amount">
 
-<button onclick="recharge()">Confirm Recharge</button>
-<button class="back" onclick="goHome()">Back</button>
+<button class="action-btn" onclick="recharge()">CONFIRM RECHARGE</button>
+<button class="action-btn back" onclick="goHome()">BACK</button>
 </div>
 
 <!-- TRANSACTIONS -->
 
 <div id="transactionsPage" class="card hidden">
-<h2>Transaction History</h2>
+<h2>📄 Transactions</h2>
 
 <div id="history">No Transactions Yet</div>
 
-<button class="back" onclick="goHome()">Back</button>
+<button class="action-btn back" onclick="goHome()">BACK</button>
 </div>
 
 <!-- PROFILE -->
 
 <div id="profilePage" class="card hidden">
-<h2>My Profile</h2>
+<h2>👤 My Profile</h2>
 
 <p>Name: <b id="profileName"></b></p>
 <p>Username: <b id="profileUser"></b></p>
 <p>Account Type: Virtual Wallet</p>
 <p>Balance: <b id="profileBalance"></b></p>
 
-<button class="back" onclick="goHome()">Back</button>
+<button class="action-btn back" onclick="goHome()">BACK</button>
 </div>
 
 </div>
 
 <script>
 
-// TEMPORARY ACCOUNT STORAGE
-// Data exists only until page refresh or browser close.
+// TEMPORARY ACCOUNTS
 
 let accounts = [];
 let currentUser = null;
 let balance = 5000;
 let transactions = [];
+
+// PAGE CONTROL
 
 function hideAll() {
     document.querySelectorAll(".container > div")
@@ -257,9 +329,10 @@ function goHome() {
     updateBalance();
 }
 
-// REGISTER MULTIPLE ACCOUNTS
+// REGISTER
 
 function register() {
+
     let name = document.getElementById("regName").value.trim();
     let username = document.getElementById("regUser").value.trim();
     let password = document.getElementById("regPass").value;
@@ -283,13 +356,9 @@ function register() {
         return;
     }
 
-    accounts.push({
-        name: name,
-        username: username,
-        password: password
-    });
+    accounts.push({name, username, password});
 
-    alert("Registration Successful! Please Login.");
+    alert("Registration Successful!");
 
     document.getElementById("regName").value = "";
     document.getElementById("regUser").value = "";
@@ -301,6 +370,7 @@ function register() {
 // LOGIN
 
 function login() {
+
     let username = document.getElementById("username").value.trim();
     let password = document.getElementById("password").value;
 
@@ -328,16 +398,18 @@ function login() {
 // BALANCE
 
 function updateBalance() {
-    document.getElementById("balance").innerText =
-        "₹" + balance.toLocaleString("en-IN");
 
-    document.getElementById("sendBalance").innerText =
-        "₹" + balance.toLocaleString("en-IN");
+    let formatted = "₹" + balance.toLocaleString("en-IN");
+
+    document.getElementById("balance").innerText = formatted;
+    document.getElementById("sendBalance").innerText = formatted;
+    document.getElementById("selfBalance").innerText = formatted;
 }
 
-// TRANSACTION SAVE IN MEMORY ONLY
+// TRANSACTION RECORD
 
 function saveTransaction(type, details, amount) {
+
     transactions.unshift({
         type: type,
         details: details,
@@ -349,6 +421,7 @@ function saveTransaction(type, details, amount) {
 // SEND MONEY
 
 function sendMoney() {
+
     let name = document.getElementById("sendName").value.trim();
     let account = document.getElementById("sendAccount").value.trim();
     let amount = Number(document.getElementById("sendAmount").value);
@@ -361,8 +434,11 @@ function sendMoney() {
 
     balance -= amount;
 
-    saveTransaction("Money Sent",
-        "To: " + name + " | Account: " + account, amount);
+    saveTransaction(
+        "Money Sent",
+        "To: " + name + " | Account: " + account,
+        amount
+    );
 
     alert("Virtual Money Sent Successfully!");
 
@@ -373,23 +449,59 @@ function sendMoney() {
     goHome();
 }
 
+// SELF TRANSFER
+
+function selfTransfer() {
+
+    let name = document.getElementById("selfAccountName").value.trim();
+    let account = document.getElementById("selfAccountNumber").value.trim();
+    let amount = Number(document.getElementById("selfAmount").value);
+
+    if (!name || !account || !Number.isFinite(amount) ||
+        amount <= 0 || amount > balance) {
+        alert("Please enter valid details and amount.");
+        return;
+    }
+
+    balance -= amount;
+
+    saveTransaction(
+        "Self Transfer",
+        "To My Other Account: " + name +
+        " | Account: " + account,
+        amount
+    );
+
+    alert("Virtual Self Transfer Successful!");
+
+    document.getElementById("selfAccountName").value = "";
+    document.getElementById("selfAccountNumber").value = "";
+    document.getElementById("selfAmount").value = "";
+
+    goHome();
+}
+
 // PHONE RECHARGE
 
 function recharge() {
+
     let mobile = document.getElementById("mobile").value.trim();
     let amount = Number(document.getElementById("rechargeAmount").value);
 
     if (!/^[0-9]{10}$/.test(mobile) ||
-        !Number.isFinite(amount) || amount <= 0 ||
-        amount > balance) {
+        !Number.isFinite(amount) ||
+        amount <= 0 || amount > balance) {
         alert("Enter valid mobile number and amount.");
         return;
     }
 
     balance -= amount;
 
-    saveTransaction("Phone Recharge",
-        "Mobile: " + mobile, amount);
+    saveTransaction(
+        "Phone Recharge",
+        "Mobile: " + mobile,
+        amount
+    );
 
     alert("Virtual Recharge Successful!");
 
@@ -399,9 +511,10 @@ function recharge() {
     goHome();
 }
 
-// TRANSACTION HISTORY
+// TRANSACTIONS
 
 function openTransactions() {
+
     openPage("transactionsPage");
 
     let history = document.getElementById("history");
@@ -413,6 +526,7 @@ function openTransactions() {
     }
 
     transactions.forEach(t => {
+
         let item = document.createElement("div");
         item.className = "transaction";
 
@@ -436,14 +550,11 @@ function openTransactions() {
 // PROFILE
 
 function openProfile() {
+
     openPage("profilePage");
 
-    document.getElementById("profileName").innerText =
-        currentUser.name;
-
-    document.getElementById("profileUser").innerText =
-        currentUser.username;
-
+    document.getElementById("profileName").innerText = currentUser.name;
+    document.getElementById("profileUser").innerText = currentUser.username;
     document.getElementById("profileBalance").innerText =
         "₹" + balance.toLocaleString("en-IN");
 }
@@ -451,10 +562,13 @@ function openProfile() {
 // LOGOUT
 
 function logout() {
+
     if (confirm("Are you sure you want to logout?")) {
+
         currentUser = null;
         balance = 5000;
         transactions = [];
+
         showLogin();
     }
 }
@@ -463,3 +577,4 @@ function logout() {
 
 </body>
 </html>
+
